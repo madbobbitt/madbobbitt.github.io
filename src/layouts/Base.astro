@@ -1,13 +1,43 @@
 ---
-const { title = 'Portal', description = 'Developer log, projects, and writing.' } = Astro.props;
+const {
+  title = 'Portal',
+  description = 'Developer log, projects, and writing.',
+  image = '/share.png',
+  type = 'website',
+} = Astro.props;
+const name = 'Michael Bobbitt';
+const fullTitle = title.includes(name) ? title : `${title} | ${name}`;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const imageUrl = new URL(image, Astro.site).href;
 import '../styles/global.css';
+// Visitor counts (GoatCounter: no cookies). Account name only; empty = counter off.
+const counter = 'madbobbitt';
 ---
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <title>{title}</title>
+    <title>{fullTitle}</title>
+    <link rel="canonical" href={url} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Michael Bobbitt: Devlog" href="/rss.xml" />
+    <meta property="og:site_name" content={name} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={imageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {counter && (
+      <script
+        is:inline
+        async
+        data-goatcounter={`https://${counter}.goatcounter.com/count`}
+        src="https://gc.zgo.at/count.v5.js"
+        crossorigin="anonymous"
+        integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+    )}
   </head>
   <body>
     <header class="site">

@@ -5,7 +5,7 @@ const entries = (await getCollection('log'))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const fmt = (d) => d.toISOString().slice(0, 10);
 ---
-<Base title="Devlog">
+<Base title="Devlog" description="The transparency changelog. Raw notes over polished posts.">
   <h1>Devlog</h1>
   <p class="meta">
     The transparency changelog. Raw notes over polished posts. Entries graduate from

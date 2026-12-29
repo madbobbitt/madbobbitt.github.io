@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://madbobbitt.com/sitemap-index.xml
